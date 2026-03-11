@@ -1,0 +1,2942 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0",
+    "title": "OpenAM"
+  },
+  "host": "auth-s2.dev.indigoconsulting.com",
+  "basePath": "/am/json",
+  "tags": [
+    {
+      "name": "Applications v1.0"
+    },
+    {
+      "name": "Applications v2.1"
+    }
+  ],
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json",
+    "text/plain",
+    "multipart/form-data"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/applications#1.0_create_post": {
+      "post": {
+        "summary": "Create with Server-Assigned ID",
+        "operationId": "_1.0_create_post",
+        "parameters": [
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "in": "body",
+            "name": "requestPayload",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "applicationType",
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Unique application identifier.",
+                  "title": "Name"
+                },
+                "displayName": {
+                  "type": "string",
+                  "description": "When defined, it is displayed in the UI instead of application name.",
+                  "title": "Display name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "String describing the application.",
+                  "title": "Description"
+                },
+                "applicationType": {
+                  "type": "string",
+                  "description": "Name of the application type used as a template for the policy set.",
+                  "title": "Application type"
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Condition types allowed in the context of the policy set.",
+                    "title": "Conditions"
+                  }
+                },
+                "subjects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Subject types allowed in the context of the policy set.",
+                    "title": "Subjects"
+                  }
+                },
+                "resourceTypeUuids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of the UUIDs of the resource types associated with the policy set.",
+                    "title": "Resource type uuids"
+                  }
+                },
+                "entitlementCombiner": {
+                  "type": "string",
+                  "description": "Name of the decision combiner, such as \"DenyOverride\".",
+                  "title": "Entitlement combiner"
+                },
+                "searchIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+                  "title": "Search index"
+                },
+                "saveIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+                  "title": "Save index"
+                },
+                "resourceComparator": {
+                  "type": "string",
+                  "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+                  "title": "Resource comparator"
+                },
+                "attributeNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+                    "title": "Attribute names"
+                  }
+                },
+                "createdBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that created the application.",
+                  "title": "Created by"
+                },
+                "lastModifiedBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+                  "title": "Last modified by"
+                },
+                "creationDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+                  "title": "Creation date"
+                },
+                "lastModifiedDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+                  "title": "Last modified date"
+                },
+                "editable": {
+                  "type": "boolean",
+                  "description": "It indicates if application is editable.",
+                  "title": "Editable"
+                }
+              },
+              "description": "Application schema",
+              "title": "Application"
+            }
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=1.0"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:90d80751-9f53-438a-bfdb-73d9c582b0c8"
+            },
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "Resource location in response to successful create operation."
+              }
+            }
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Bad request error. The cause can be the following:\n* The header \"Content-Type\"=\"application/json\" is missing in the request\n* \"applicationType\" or \"name\" properties are missing in the json of the application to be created."
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Conflict error. The cause can be the following:\nThe application to be created already exists."
+          }
+        },
+        "description": "Creates a new Application in a realm",
+        "tags": [
+          "Applications v1.0"
+        ],
+        "x-resourceVersion": "1.0"
+      }
+    },
+    "/applications#1.0_query_filter": {
+      "get": {
+        "summary": "Query by Filter",
+        "operationId": "_1.0_query_filter",
+        "parameters": [
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "name": "_queryFilter",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "_pageSize",
+            "in": "query",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "_totalPagedResultsPolicy",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "NONE"
+            ]
+          },
+          {
+            "name": "_sortKeys",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=1.0"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:dda0ec45-853e-4fcf-b9f5-109bb7987dae"
+            }
+          }
+        },
+        "description": "Lists all the Applications in a realm",
+        "tags": [
+          "Applications v1.0"
+        ],
+        "x-resourceVersion": "1.0"
+      }
+    },
+    "/applications#2.1_create_post": {
+      "post": {
+        "summary": "Create with Server-Assigned ID",
+        "operationId": "_2.1_create_post",
+        "parameters": [
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "in": "body",
+            "name": "requestPayload",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "applicationType",
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Unique application identifier.",
+                  "title": "Name"
+                },
+                "displayName": {
+                  "type": "string",
+                  "description": "When defined, it is displayed in the UI instead of application name.",
+                  "title": "Display name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "String describing the application.",
+                  "title": "Description"
+                },
+                "applicationType": {
+                  "type": "string",
+                  "description": "Name of the application type used as a template for the policy set.",
+                  "title": "Application type"
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Condition types allowed in the context of the policy set.",
+                    "title": "Conditions"
+                  }
+                },
+                "subjects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Subject types allowed in the context of the policy set.",
+                    "title": "Subjects"
+                  }
+                },
+                "resourceTypeUuids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of the UUIDs of the resource types associated with the policy set.",
+                    "title": "Resource type uuids"
+                  }
+                },
+                "entitlementCombiner": {
+                  "type": "string",
+                  "description": "Name of the decision combiner, such as \"DenyOverride\".",
+                  "title": "Entitlement combiner"
+                },
+                "searchIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+                  "title": "Search index"
+                },
+                "saveIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+                  "title": "Save index"
+                },
+                "resourceComparator": {
+                  "type": "string",
+                  "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+                  "title": "Resource comparator"
+                },
+                "attributeNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+                    "title": "Attribute names"
+                  }
+                },
+                "createdBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that created the application.",
+                  "title": "Created by"
+                },
+                "lastModifiedBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+                  "title": "Last modified by"
+                },
+                "creationDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+                  "title": "Creation date"
+                },
+                "lastModifiedDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+                  "title": "Last modified date"
+                },
+                "editable": {
+                  "type": "boolean",
+                  "description": "It indicates if application is editable.",
+                  "title": "Editable"
+                }
+              },
+              "description": "Application schema",
+              "title": "Application"
+            }
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=2.1"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:a883bcc4-a27a-4162-af44-2ca55f6580b4"
+            },
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "Resource location in response to successful create operation."
+              }
+            }
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Bad request error. The cause can be the following:\n* The header \"Content-Type\"=\"application/json\" is missing in the request\n* \"applicationType\" or \"name\" properties are missing in the json of the application to be created."
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Conflict error. The cause can be the following:\nThe application to be created already exists."
+          }
+        },
+        "description": "Creates a new Application in a realm",
+        "tags": [
+          "Applications v2.1"
+        ],
+        "x-resourceVersion": "2.1"
+      }
+    },
+    "/applications#2.1_query_filter": {
+      "get": {
+        "summary": "Query by Filter",
+        "operationId": "_2.1_query_filter",
+        "parameters": [
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "name": "_queryFilter",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "_pageSize",
+            "in": "query",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "_totalPagedResultsPolicy",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "NONE"
+            ]
+          },
+          {
+            "name": "_sortKeys",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=2.1"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:b3782ea8-cc02-458a-b19e-b558812ea948"
+            }
+          }
+        },
+        "description": "Lists all the Applications in a realm",
+        "tags": [
+          "Applications v2.1"
+        ],
+        "x-resourceVersion": "2.1"
+      }
+    },
+    "/applications/{applicationName}#1.0_create_put": {
+      "put": {
+        "summary": "Create with Client-Assigned ID",
+        "operationId": "_applicationname_1.0_create_put",
+        "parameters": [
+          {
+            "name": "applicationName",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "in": "body",
+            "name": "requestPayload",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "applicationType",
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Unique application identifier.",
+                  "title": "Name"
+                },
+                "displayName": {
+                  "type": "string",
+                  "description": "When defined, it is displayed in the UI instead of application name.",
+                  "title": "Display name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "String describing the application.",
+                  "title": "Description"
+                },
+                "applicationType": {
+                  "type": "string",
+                  "description": "Name of the application type used as a template for the policy set.",
+                  "title": "Application type"
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Condition types allowed in the context of the policy set.",
+                    "title": "Conditions"
+                  }
+                },
+                "subjects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Subject types allowed in the context of the policy set.",
+                    "title": "Subjects"
+                  }
+                },
+                "resourceTypeUuids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of the UUIDs of the resource types associated with the policy set.",
+                    "title": "Resource type uuids"
+                  }
+                },
+                "entitlementCombiner": {
+                  "type": "string",
+                  "description": "Name of the decision combiner, such as \"DenyOverride\".",
+                  "title": "Entitlement combiner"
+                },
+                "searchIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+                  "title": "Search index"
+                },
+                "saveIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+                  "title": "Save index"
+                },
+                "resourceComparator": {
+                  "type": "string",
+                  "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+                  "title": "Resource comparator"
+                },
+                "attributeNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+                    "title": "Attribute names"
+                  }
+                },
+                "createdBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that created the application.",
+                  "title": "Created by"
+                },
+                "lastModifiedBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+                  "title": "Last modified by"
+                },
+                "creationDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+                  "title": "Creation date"
+                },
+                "lastModifiedDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+                  "title": "Last modified date"
+                },
+                "editable": {
+                  "type": "boolean",
+                  "description": "It indicates if application is editable.",
+                  "title": "Editable"
+                }
+              },
+              "description": "Application schema",
+              "title": "Application"
+            }
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=1.0"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:24297fc3-baea-42ea-b0c5-a44f0c03c7ef"
+            },
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "Resource location in response to successful create operation."
+              }
+            }
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Bad request error. The cause can be the following:\n* The header \"Content-Type\"=\"application/json\" is missing in the request\n* \"applicationType\" or \"name\" properties are missing in the json of the application to be created."
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Conflict error. The cause can be the following:\nThe application to be created already exists."
+          }
+        },
+        "description": "Creates a new Application in a realm",
+        "tags": [
+          "Applications v1.0"
+        ],
+        "x-resourceVersion": "1.0"
+      }
+    },
+    "/applications/{applicationName}#1.0_delete": {
+      "delete": {
+        "summary": "Delete",
+        "operationId": "_applicationname_1.0_delete",
+        "parameters": [
+          {
+            "name": "applicationName",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=1.0"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:d524d92c-057e-4ef7-8575-3faf6bdd21b4"
+            }
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Not found error. The cause can be the following:\nEither application or realm does not exist."
+          }
+        },
+        "description": "Deletes an individual Application in a realm specified by its name",
+        "tags": [
+          "Applications v1.0"
+        ],
+        "x-resourceVersion": "1.0"
+      }
+    },
+    "/applications/{applicationName}#1.0_read": {
+      "get": {
+        "summary": "Read",
+        "operationId": "_applicationname_1.0_read",
+        "parameters": [
+          {
+            "name": "applicationName",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "$ref": "#/parameters/_mimeType"
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=1.0"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:80feb709-a02d-418f-bf5e-633ee57a3fe2"
+            }
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Not found error. The cause can be the following:\nEither application or realm does not exist."
+          }
+        },
+        "description": "Reads an individual Application in a realm specified by its name",
+        "tags": [
+          "Applications v1.0"
+        ],
+        "x-resourceVersion": "1.0"
+      }
+    },
+    "/applications/{applicationName}#1.0_update": {
+      "put": {
+        "summary": "Update",
+        "operationId": "_applicationname_1.0_update",
+        "parameters": [
+          {
+            "name": "applicationName",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "in": "body",
+            "name": "requestPayload",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "applicationType",
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Unique application identifier.",
+                  "title": "Name"
+                },
+                "displayName": {
+                  "type": "string",
+                  "description": "When defined, it is displayed in the UI instead of application name.",
+                  "title": "Display name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "String describing the application.",
+                  "title": "Description"
+                },
+                "applicationType": {
+                  "type": "string",
+                  "description": "Name of the application type used as a template for the policy set.",
+                  "title": "Application type"
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Condition types allowed in the context of the policy set.",
+                    "title": "Conditions"
+                  }
+                },
+                "subjects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Subject types allowed in the context of the policy set.",
+                    "title": "Subjects"
+                  }
+                },
+                "resourceTypeUuids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of the UUIDs of the resource types associated with the policy set.",
+                    "title": "Resource type uuids"
+                  }
+                },
+                "entitlementCombiner": {
+                  "type": "string",
+                  "description": "Name of the decision combiner, such as \"DenyOverride\".",
+                  "title": "Entitlement combiner"
+                },
+                "searchIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+                  "title": "Search index"
+                },
+                "saveIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+                  "title": "Save index"
+                },
+                "resourceComparator": {
+                  "type": "string",
+                  "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+                  "title": "Resource comparator"
+                },
+                "attributeNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+                    "title": "Attribute names"
+                  }
+                },
+                "createdBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that created the application.",
+                  "title": "Created by"
+                },
+                "lastModifiedBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+                  "title": "Last modified by"
+                },
+                "creationDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+                  "title": "Creation date"
+                },
+                "lastModifiedDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+                  "title": "Last modified date"
+                },
+                "editable": {
+                  "type": "boolean",
+                  "description": "It indicates if application is editable.",
+                  "title": "Editable"
+                }
+              },
+              "description": "Application schema",
+              "title": "Application"
+            }
+          },
+          {
+            "$ref": "#/parameters/If-Match: *"
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=1.0"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:854fc167-02f6-436b-97bc-17475d21fdf9"
+            }
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Bad request error. The cause can be the following:\n* The header \"Content-Type\"=\"application/json\" is missing in the request\n* Application name specified in URL does not match application name specified in JSON."
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Forbidden error. The cause can be the following:\nThe user has insufficient privileges."
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Not found error. The cause can be the following:\nEither application or realm does not exist."
+          }
+        },
+        "description": "Updates an individual Application in a realm specified by its name",
+        "tags": [
+          "Applications v1.0"
+        ],
+        "x-resourceVersion": "1.0"
+      }
+    },
+    "/applications/{applicationName}#2.1_create_put": {
+      "put": {
+        "summary": "Create with Client-Assigned ID",
+        "operationId": "_applicationname_2.1_create_put",
+        "parameters": [
+          {
+            "name": "applicationName",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "in": "body",
+            "name": "requestPayload",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "applicationType",
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Unique application identifier.",
+                  "title": "Name"
+                },
+                "displayName": {
+                  "type": "string",
+                  "description": "When defined, it is displayed in the UI instead of application name.",
+                  "title": "Display name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "String describing the application.",
+                  "title": "Description"
+                },
+                "applicationType": {
+                  "type": "string",
+                  "description": "Name of the application type used as a template for the policy set.",
+                  "title": "Application type"
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Condition types allowed in the context of the policy set.",
+                    "title": "Conditions"
+                  }
+                },
+                "subjects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Subject types allowed in the context of the policy set.",
+                    "title": "Subjects"
+                  }
+                },
+                "resourceTypeUuids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of the UUIDs of the resource types associated with the policy set.",
+                    "title": "Resource type uuids"
+                  }
+                },
+                "entitlementCombiner": {
+                  "type": "string",
+                  "description": "Name of the decision combiner, such as \"DenyOverride\".",
+                  "title": "Entitlement combiner"
+                },
+                "searchIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+                  "title": "Search index"
+                },
+                "saveIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+                  "title": "Save index"
+                },
+                "resourceComparator": {
+                  "type": "string",
+                  "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+                  "title": "Resource comparator"
+                },
+                "attributeNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+                    "title": "Attribute names"
+                  }
+                },
+                "createdBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that created the application.",
+                  "title": "Created by"
+                },
+                "lastModifiedBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+                  "title": "Last modified by"
+                },
+                "creationDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+                  "title": "Creation date"
+                },
+                "lastModifiedDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+                  "title": "Last modified date"
+                },
+                "editable": {
+                  "type": "boolean",
+                  "description": "It indicates if application is editable.",
+                  "title": "Editable"
+                }
+              },
+              "description": "Application schema",
+              "title": "Application"
+            }
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=2.1"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:f2c105fe-df3e-4485-801c-420fb46a6ad5"
+            },
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "Resource location in response to successful create operation."
+              }
+            }
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Bad request error. The cause can be the following:\n* The header \"Content-Type\"=\"application/json\" is missing in the request\n* \"applicationType\" or \"name\" properties are missing in the json of the application to be created."
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Conflict error. The cause can be the following:\nThe application to be created already exists."
+          }
+        },
+        "description": "Creates a new Application in a realm",
+        "tags": [
+          "Applications v2.1"
+        ],
+        "x-resourceVersion": "2.1"
+      }
+    },
+    "/applications/{applicationName}#2.1_delete": {
+      "delete": {
+        "summary": "Delete",
+        "operationId": "_applicationname_2.1_delete",
+        "parameters": [
+          {
+            "name": "applicationName",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=2.1"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:ac950c41-d42c-4f9a-a7c8-5669ddab5788"
+            }
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Not found error. The cause can be the following:\nEither application or realm does not exist."
+          }
+        },
+        "description": "Deletes an individual Application in a realm specified by its name",
+        "tags": [
+          "Applications v2.1"
+        ],
+        "x-resourceVersion": "2.1"
+      }
+    },
+    "/applications/{applicationName}#2.1_read": {
+      "get": {
+        "summary": "Read",
+        "operationId": "_applicationname_2.1_read",
+        "parameters": [
+          {
+            "name": "applicationName",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "$ref": "#/parameters/_mimeType"
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=2.1"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:48c5c9f8-1555-4eed-979f-510b89ba67b5"
+            }
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Not found error. The cause can be the following:\nEither application or realm does not exist."
+          }
+        },
+        "description": "Reads an individual Application in a realm specified by its name",
+        "tags": [
+          "Applications v2.1"
+        ],
+        "x-resourceVersion": "2.1"
+      }
+    },
+    "/applications/{applicationName}#2.1_update": {
+      "put": {
+        "summary": "Update",
+        "operationId": "_applicationname_2.1_update",
+        "parameters": [
+          {
+            "name": "applicationName",
+            "in": "path",
+            "description": "Application name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/_fields"
+          },
+          {
+            "$ref": "#/parameters/_prettyPrint"
+          },
+          {
+            "in": "body",
+            "name": "requestPayload",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "applicationType",
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Unique application identifier.",
+                  "title": "Name"
+                },
+                "displayName": {
+                  "type": "string",
+                  "description": "When defined, it is displayed in the UI instead of application name.",
+                  "title": "Display name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "String describing the application.",
+                  "title": "Description"
+                },
+                "applicationType": {
+                  "type": "string",
+                  "description": "Name of the application type used as a template for the policy set.",
+                  "title": "Application type"
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Condition types allowed in the context of the policy set.",
+                    "title": "Conditions"
+                  }
+                },
+                "subjects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Subject types allowed in the context of the policy set.",
+                    "title": "Subjects"
+                  }
+                },
+                "resourceTypeUuids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of the UUIDs of the resource types associated with the policy set.",
+                    "title": "Resource type uuids"
+                  }
+                },
+                "entitlementCombiner": {
+                  "type": "string",
+                  "description": "Name of the decision combiner, such as \"DenyOverride\".",
+                  "title": "Entitlement combiner"
+                },
+                "searchIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+                  "title": "Search index"
+                },
+                "saveIndex": {
+                  "type": "string",
+                  "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+                  "title": "Save index"
+                },
+                "resourceComparator": {
+                  "type": "string",
+                  "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+                  "title": "Resource comparator"
+                },
+                "attributeNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+                    "title": "Attribute names"
+                  }
+                },
+                "createdBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that created the application.",
+                  "title": "Created by"
+                },
+                "lastModifiedBy": {
+                  "type": "string",
+                  "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+                  "title": "Last modified by"
+                },
+                "creationDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+                  "title": "Creation date"
+                },
+                "lastModifiedDate": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+                  "title": "Last modified date"
+                },
+                "editable": {
+                  "type": "boolean",
+                  "description": "It indicates if application is editable.",
+                  "title": "Editable"
+                }
+              },
+              "description": "Application schema",
+              "title": "Application"
+            }
+          },
+          {
+            "$ref": "#/parameters/If-Match: *"
+          },
+          {
+            "name": "Accept-API-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "resource=2.1"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/urn:uuid:92426895-c297-4db8-b862-308d5db17a3e"
+            }
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Bad request error. The cause can be the following:\n* The header \"Content-Type\"=\"application/json\" is missing in the request\n* Application name specified in URL does not match application name specified in JSON."
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Unauthorized error. The cause can be the following:\nThe SSO header is missing in the request or user token is not valid."
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Forbidden error. The cause can be the following:\nThe user has insufficient privileges."
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/frapi:models:ApiError"
+            },
+            "description": "Not found error. The cause can be the following:\nEither application or realm does not exist."
+          }
+        },
+        "description": "Updates an individual Application in a realm specified by its name",
+        "tags": [
+          "Applications v2.1"
+        ],
+        "x-resourceVersion": "2.1"
+      }
+    }
+  },
+  "definitions": {
+    "urn:uuid:90d80751-9f53-438a-bfdb-73d9c582b0c8": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "urn:uuid:854fc167-02f6-436b-97bc-17475d21fdf9": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "urn:uuid:80feb709-a02d-418f-bf5e-633ee57a3fe2": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "urn:uuid:ac950c41-d42c-4f9a-a7c8-5669ddab5788": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "urn:uuid:dda0ec45-853e-4fcf-b9f5-109bb7987dae": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Unique application identifier.",
+                "title": "Name"
+              },
+              "displayName": {
+                "type": "string",
+                "description": "When defined, it is displayed in the UI instead of application name.",
+                "title": "Display name"
+              },
+              "description": {
+                "type": "string",
+                "description": "String describing the application.",
+                "title": "Description"
+              },
+              "applicationType": {
+                "type": "string",
+                "description": "Name of the application type used as a template for the policy set.",
+                "title": "Application type"
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Condition types allowed in the context of the policy set.",
+                  "title": "Conditions"
+                }
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Subject types allowed in the context of the policy set.",
+                  "title": "Subjects"
+                }
+              },
+              "resourceTypeUuids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "A list of the UUIDs of the resource types associated with the policy set.",
+                  "title": "Resource type uuids"
+                }
+              },
+              "entitlementCombiner": {
+                "type": "string",
+                "description": "Name of the decision combiner, such as \"DenyOverride\".",
+                "title": "Entitlement combiner"
+              },
+              "searchIndex": {
+                "type": "string",
+                "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+                "title": "Search index"
+              },
+              "saveIndex": {
+                "type": "string",
+                "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+                "title": "Save index"
+              },
+              "resourceComparator": {
+                "type": "string",
+                "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+                "title": "Resource comparator"
+              },
+              "attributeNames": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+                  "title": "Attribute names"
+                }
+              },
+              "createdBy": {
+                "type": "string",
+                "description": "A string containing the universal identifier DN of the subject that created the application.",
+                "title": "Created by"
+              },
+              "lastModifiedBy": {
+                "type": "string",
+                "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+                "title": "Last modified by"
+              },
+              "creationDate": {
+                "type": "integer",
+                "format": "int32",
+                "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+                "title": "Creation date"
+              },
+              "lastModifiedDate": {
+                "type": "integer",
+                "format": "int32",
+                "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+                "title": "Last modified date"
+              },
+              "editable": {
+                "type": "boolean",
+                "description": "It indicates if application is editable.",
+                "title": "Editable"
+              }
+            },
+            "description": "Application schema",
+            "title": "Application",
+            "required": [
+              "applicationType",
+              "name"
+            ]
+          },
+          "description": "Array of matching items"
+        },
+        "resultCount": {
+          "type": "integer",
+          "format": "int32",
+          "default": 0,
+          "description": "Count of individual result items"
+        },
+        "pagedResultsCookie": {
+          "type": "string",
+          "description": "Opaque cookie used by the server to keep track of the position in the search results"
+        },
+        "totalPagedResultsPolicy": {
+          "type": "string",
+          "default": "NONE",
+          "description": "Either NONE, EXACT, or ESTIMATE. Indicates the accuracy of the result count"
+        },
+        "totalPagedResults": {
+          "type": "integer",
+          "format": "int32",
+          "default": -1,
+          "description": "Total count of individual items"
+        },
+        "remainingPagedResults": {
+          "type": "integer",
+          "format": "int32",
+          "default": -1,
+          "description": "Count of individual items remaining"
+        }
+      },
+      "title": "Query Response"
+    },
+    "urn:uuid:48c5c9f8-1555-4eed-979f-510b89ba67b5": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "urn:uuid:24297fc3-baea-42ea-b0c5-a44f0c03c7ef": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "urn:uuid:b3782ea8-cc02-458a-b19e-b558812ea948": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Unique application identifier.",
+                "title": "Name"
+              },
+              "displayName": {
+                "type": "string",
+                "description": "When defined, it is displayed in the UI instead of application name.",
+                "title": "Display name"
+              },
+              "description": {
+                "type": "string",
+                "description": "String describing the application.",
+                "title": "Description"
+              },
+              "applicationType": {
+                "type": "string",
+                "description": "Name of the application type used as a template for the policy set.",
+                "title": "Application type"
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Condition types allowed in the context of the policy set.",
+                  "title": "Conditions"
+                }
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Subject types allowed in the context of the policy set.",
+                  "title": "Subjects"
+                }
+              },
+              "resourceTypeUuids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "A list of the UUIDs of the resource types associated with the policy set.",
+                  "title": "Resource type uuids"
+                }
+              },
+              "entitlementCombiner": {
+                "type": "string",
+                "description": "Name of the decision combiner, such as \"DenyOverride\".",
+                "title": "Entitlement combiner"
+              },
+              "searchIndex": {
+                "type": "string",
+                "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+                "title": "Search index"
+              },
+              "saveIndex": {
+                "type": "string",
+                "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+                "title": "Save index"
+              },
+              "resourceComparator": {
+                "type": "string",
+                "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+                "title": "Resource comparator"
+              },
+              "attributeNames": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+                  "title": "Attribute names"
+                }
+              },
+              "createdBy": {
+                "type": "string",
+                "description": "A string containing the universal identifier DN of the subject that created the application.",
+                "title": "Created by"
+              },
+              "lastModifiedBy": {
+                "type": "string",
+                "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+                "title": "Last modified by"
+              },
+              "creationDate": {
+                "type": "integer",
+                "format": "int32",
+                "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+                "title": "Creation date"
+              },
+              "lastModifiedDate": {
+                "type": "integer",
+                "format": "int32",
+                "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+                "title": "Last modified date"
+              },
+              "editable": {
+                "type": "boolean",
+                "description": "It indicates if application is editable.",
+                "title": "Editable"
+              }
+            },
+            "description": "Application schema",
+            "title": "Application",
+            "required": [
+              "applicationType",
+              "name"
+            ]
+          },
+          "description": "Array of matching items"
+        },
+        "resultCount": {
+          "type": "integer",
+          "format": "int32",
+          "default": 0,
+          "description": "Count of individual result items"
+        },
+        "pagedResultsCookie": {
+          "type": "string",
+          "description": "Opaque cookie used by the server to keep track of the position in the search results"
+        },
+        "totalPagedResultsPolicy": {
+          "type": "string",
+          "default": "NONE",
+          "description": "Either NONE, EXACT, or ESTIMATE. Indicates the accuracy of the result count"
+        },
+        "totalPagedResults": {
+          "type": "integer",
+          "format": "int32",
+          "default": -1,
+          "description": "Total count of individual items"
+        },
+        "remainingPagedResults": {
+          "type": "integer",
+          "format": "int32",
+          "default": -1,
+          "description": "Count of individual items remaining"
+        }
+      },
+      "title": "Query Response"
+    },
+    "urn:uuid:d524d92c-057e-4ef7-8575-3faf6bdd21b4": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "urn:uuid:f2c105fe-df3e-4485-801c-420fb46a6ad5": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "urn:uuid:92426895-c297-4db8-b862-308d5db17a3e": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    },
+    "frapi:models:ApiError": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32",
+          "description": "3-digit apiError code corresponding to HTTP status codes"
+        },
+        "message": {
+          "type": "string",
+          "description": "ApiError message"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Short description corresponding to apiError code"
+        },
+        "detail": {
+          "type": "string",
+          "description": "Detailed apiError message"
+        }
+      },
+      "title": "ApiError"
+    },
+    "urn:uuid:a883bcc4-a27a-4162-af44-2ca55f6580b4": {
+      "type": "object",
+      "required": [
+        "applicationType",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique application identifier.",
+          "title": "Name"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "When defined, it is displayed in the UI instead of application name.",
+          "title": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "String describing the application.",
+          "title": "Description"
+        },
+        "applicationType": {
+          "type": "string",
+          "description": "Name of the application type used as a template for the policy set.",
+          "title": "Application type"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Condition types allowed in the context of the policy set.",
+            "title": "Conditions"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Subject types allowed in the context of the policy set.",
+            "title": "Subjects"
+          }
+        },
+        "resourceTypeUuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of the UUIDs of the resource types associated with the policy set.",
+            "title": "Resource type uuids"
+          }
+        },
+        "entitlementCombiner": {
+          "type": "string",
+          "description": "Name of the decision combiner, such as \"DenyOverride\".",
+          "title": "Entitlement combiner"
+        },
+        "searchIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for searching indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameSplitter\" for URL resource names.",
+          "title": "Search index"
+        },
+        "saveIndex": {
+          "type": "string",
+          "description": "Class name of the implementation for creating indexes for resource names, such as \"com.sun.identity.entitlement.util.ResourceNameIndexGenerator\" for URL resource names.",
+          "title": "Save index"
+        },
+        "resourceComparator": {
+          "type": "string",
+          "description": "Class name of the resource comparator implementation used in the context of the policy set. The following implementations are available: \"com.sun.identity.entitlement.ExactMatchResourceName\", \"com.sun.identity.entitlement.PrefixResourceName\", \"com.sun.identity.entitlement.RegExResourceName\", \"com.sun.identity.entitlement.URLResourceName\".",
+          "title": "Resource comparator"
+        },
+        "attributeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A list of attribute names such as cn. The list is used to aid policy indexing and lookup.",
+            "title": "Attribute names"
+          }
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that created the application.",
+          "title": "Created by"
+        },
+        "lastModifiedBy": {
+          "type": "string",
+          "description": "A string containing the universal identifier DN of the subject that most recently updated the application. If the application has not been modified since it was created, this will be the same value as createdBy.",
+          "title": "Last modified by"
+        },
+        "creationDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the creation date and time, in number of seconds since the Unix Epoch.",
+          "title": "Creation date"
+        },
+        "lastModifiedDate": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An integer containing the last modified date and time, in number of seconds since the Unix Epoch. If the application has not been modified since it was created, this will be the same value as creationDate.",
+          "title": "Last modified date"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "It indicates if application is editable.",
+          "title": "Editable"
+        }
+      },
+      "description": "Application schema",
+      "title": "Application"
+    }
+  },
+  "parameters": {
+    "_fields": {
+      "name": "_fields",
+      "in": "query",
+      "description": "Optional parameter containing a comma separated list of field references specifying which fields of the targeted JSON resource should be returned.",
+      "required": false,
+      "type": "string",
+      "collectionFormat": "csv"
+    },
+    "_prettyPrint": {
+      "name": "_prettyPrint",
+      "in": "query",
+      "description": "Optional parameter requesting that the returned JSON resource content should be formatted to be more human readable.",
+      "required": false,
+      "type": "boolean"
+    },
+    "_mimeType": {
+      "name": "_mimeType",
+      "in": "query",
+      "description": "Optional parameter requesting that the response have the given MIME-Type. Use of this parameter requires a _fields parameter with a single field specified.",
+      "required": false,
+      "type": "string"
+    },
+    "If-Match: *": {
+      "name": "If-Match",
+      "in": "header",
+      "required": true,
+      "type": "string",
+      "default": "*"
+    },
+    "If-None-Match: *": {
+      "name": "If-None-Match",
+      "in": "header",
+      "required": true,
+      "type": "string",
+      "enum": [
+        "*"
+      ]
+    },
+    "If-None-Match: \u003Crev\u003E": {
+      "name": "If-None-Match",
+      "in": "header",
+      "required": false,
+      "type": "string"
+    },
+    "If-Match": {
+      "name": "If-Match",
+      "in": "header",
+      "required": false,
+      "type": "string",
+      "default": "*"
+    }
+  }
+}
